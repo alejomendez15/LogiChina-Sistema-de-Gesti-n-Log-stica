@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro — LogiChina</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>📦 LogiChina</h1>
+      <p>Logística China → Colombia</p>
+    </div>
+
+    <h2>Crear cuenta</h2>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/auth/registro">
+      <p class="section-title">Datos personales</p>
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" name="nombre" placeholder="Ej: Juan Pérez" required>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" name="email" placeholder="tucorreo@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" name="password" placeholder="Mínimo 8 caracteres" required>
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="tel" name="telefono" placeholder="+57 300 000 0000" required>
+      </div>
+
+      <p class="section-title">Dirección de entrega</p>
+      <div class="form-group">
+        <label>Calle / Dirección</label>
+        <input type="text" name="calle" placeholder="Calle 123 # 45-67" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ciudad</label>
+          <input type="text" name="ciudad" placeholder="Bogotá" required>
+        </div>
+        <div class="form-group">
+          <label>País</label>
+          <input type="text" name="pais" value="Colombia" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top:8px">
+        Crear cuenta y obtener casillero
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      ¿Ya tienes cuenta? <a href="/auth/login">Inicia sesión</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

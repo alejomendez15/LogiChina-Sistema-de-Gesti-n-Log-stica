@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión — LogiChina</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>📦 LogiChina</h1>
+      <p>Logística China → Colombia</p>
+    </div>
+
+    <h2>Iniciar sesión</h2>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    {% if request.query_params.get('registered') %}
+    <div class="alert alert-success">
+      ✅ Cuenta creada exitosamente. Ya puedes iniciar sesión.
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/auth/login">
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" name="email" placeholder="tucorreo@email.com" required autofocus>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" name="password" placeholder="Tu contraseña" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top:8px">
+        Ingresar
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      ¿No tienes cuenta? <a href="/auth/registro">Regístrate gratis</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

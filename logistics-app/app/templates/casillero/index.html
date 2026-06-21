@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Casillero — LogiChina</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h2>📦 LogiChina</h2>
+      <p>Panel de usuario</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard" class="nav-item">🏠 Inicio</a>
+      <a href="/casillero/" class="nav-item active">📬 Mi Casillero</a>
+      <a href="/tickets/" class="nav-item">💬 Hablar con Asesor</a>
+      <a href="/auth/logout" class="nav-item" style="color:#f05252">🚪 Cerrar sesión</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Mi Casillero</h1>
+      <p>Este es tu código único para recibir paquetes desde China</p>
+    </div>
+
+    {% if casillero %}
+    <div class="casillero-box">
+      <div class="box-label">Tu código de casillero</div>
+      <div class="box-code">{{ casillero.codigo }}</div>
+      <div class="box-date">Asignado el {{ casillero.fecha_asignacion.strftime('%d/%m/%Y') }}</div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>¿Cómo usar tu casillero?</h3>
+      <ol style="padding-left:20px; line-height:2; color:#374151; font-size:0.9rem">
+        <li>Copia tu código: <strong>{{ casillero.codigo }}</strong></li>
+        <li>Al comprar en sitios chinos (AliExpress, Taobao, etc.) usa este código como referencia</li>
+        <li>Envía el paquete a nuestra bodega en China con tu código</li>
+        <li>Nosotros lo recibimos y te notificamos</li>
+        <li>Tu paquete viaja a Colombia y lo recibes en tu dirección</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>📍 Dirección de bodega en China</h3>
+      <div style="background:#f9fafb; border-radius:8px; padding:16px; font-family:monospace; font-size:0.9rem; line-height:1.8">
+        <strong>Nombre:</strong> LogiChina Warehouse / {{ casillero.codigo }}<br>
+        <strong>Dirección:</strong> 广东省广州市白云区机场路100号<br>
+        <strong>Ciudad:</strong> Guangzhou, Guangdong<br>
+        <strong>País:</strong> China (CN)<br>
+        <strong>Código postal:</strong> 510470<br>
+        <strong>Teléfono:</strong> +86 20 8888 0000
+      </div>
+    </div>
+    {% else %}
+    <div class="card">
+      <p>No tienes casillero asignado. Contacta a un asesor.</p>
+    </div>
+    {% endif %}
+  </main>
+</div>
+</body>
+</html>

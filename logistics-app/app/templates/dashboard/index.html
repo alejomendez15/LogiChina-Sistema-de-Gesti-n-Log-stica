@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LogiChina</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h2>📦 LogiChina</h2>
+      <p>Panel de usuario</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard" class="nav-item active">🏠 Inicio</a>
+      <a href="/casillero/" class="nav-item">📬 Mi Casillero</a>
+      <a href="/tickets/" class="nav-item">💬 Hablar con Asesor</a>
+      <a href="/auth/logout" class="nav-item" style="margin-top:auto; color:#f05252">🚪 Cerrar sesión</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="welcome-banner">
+      <h2>¡Hola, {{ usuario.nombre }}! 👋</h2>
+      <p>Bienvenido a tu panel de logística. Aquí puedes rastrear tus envíos y gestionar tu casillero.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">📦 Paquetes en tránsito</div>
+        <div class="stat-value blue">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">✅ Entregas completadas</div>
+        <div class="stat-value green">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">💬 Tickets abiertos</div>
+        <div class="stat-value blue">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>¿Cómo funciona LogiChina?</h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:16px; margin-top:8px;">
+        <div style="padding:16px; background:#eff6ff; border-radius:10px;">
+          <div style="font-size:1.5rem">1️⃣</div>
+          <strong style="display:block; margin:8px 0 4px">Obtén tu casillero</strong>
+          <p style="font-size:0.85rem; color:#6b7280">Al registrarte recibiste un código único. Úsalo como dirección en China.</p>
+        </div>
+        <div style="padding:16px; background:#ecfdf5; border-radius:10px;">
+          <div style="font-size:1.5rem">2️⃣</div>
+          <strong style="display:block; margin:8px 0 4px">Compra en China</strong>
+          <p style="font-size:0.85rem; color:#6b7280">Usa tu código de casillero al comprar. Nosotros recibimos el paquete.</p>
+        </div>
+        <div style="padding:16px; background:#fef3c7; border-radius:10px;">
+          <div style="font-size:1.5rem">3️⃣</div>
+          <strong style="display:block; margin:8px 0 4px">Rastreo en tiempo real</strong>
+          <p style="font-size:0.85rem; color:#6b7280">Sigue el estado de tu envío desde China hasta Colombia.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
